@@ -890,12 +890,32 @@
 
       const status = d.discord_status || d.status || "offline";
       const activities = Array.isArray(d.activities) ? d.activities : [];
-      const customAct = activities.find((a) => a.type !== 2);
+      const gameAct = activities.find((a) => a.type === 0);
+      const customAct = activities.find((a) => a.type === 4);
+
+      if (d.discord_user) {
+        const u = d.discord_user;
+        const nameEl = document.getElementById("discord-name");
+        if (nameEl) nameEl.textContent = u.global_name || u.display_name || `@${u.username}`;
+        if (u.avatar && u.id) {
+          const box = document.getElementById("discord-avatar-box");
+          if (box) {
+            const ext = u.avatar.startsWith("a_") ? "gif" : "png";
+            box.innerHTML = `<img src="https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=128" alt="${escapeHtml(u.username)}" class="status-thumb" />`;
+          }
+        }
+      }
+
+      const detailText = gameAct?.name
+        ? `Playing ${gameAct.name}`
+        : customAct?.state
+        ? `@${d.discord_user?.username || CFG.profile.discordUsername} · ${customAct.state}`
+        : `@${d.discord_user?.username || CFG.profile.discordUsername}`;
 
       setStatusTile("discord", {
         state: status,
         pillText: status.toUpperCase(),
-        detail: customAct?.name ? `${customAct.name}` : `Discord ${status}`,
+        detail: detailText,
       });
 
       // Auto-sync PlayStation tile if PlayStation is linked to Discord Rich Presence

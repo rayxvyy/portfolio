@@ -1,4 +1,4 @@
-const CACHE_NAME = "rayxvyy-portfolio-v5";
+const CACHE_NAME = "rayxvyy-portfolio-v6";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
