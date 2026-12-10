@@ -1,52 +1,62 @@
-# Rafay (`@rayxvyy`) — Portfolio
+# Abdul Rafay (`@rayxvyy`) — Portfolio
 
-Dark glassmorphic bento portfolio inspired by [piotrunius.dev](https://piotrunius.dev/), styled in Rafay's signature **Ink (`#0b0c0e`) + Safety Orange (`#ff6534`) + Warm Paper (`#f4f5f1`)** palette from [rayxvyy.github.io](https://rayxvyy.github.io).
+My personal portfolio site built from scratch with **vanilla HTML, CSS, and JavaScript** — no frameworks, no build step. Designed around a dark bento layout using my **Ink (`#0b0c0e`) + Safety Orange (`#ff6534`) + Warm Paper (`#f4f5f1`)** palette.
 
-- **100% Vanilla HTML, CSS & JavaScript** (zero build step, zero frameworks)
-- **Live GitHub Activity, Starred Repos & Commits** (works out of the box via GitHub Public API, or edge-cached via the included Cloudflare Worker)
-- **Live Spotify & Discord Status** (via Cloudflare Worker or Lanyard)
-- **Built-in Web Audio API Equalizer** with ambient lo-fi synth (or drop your own `assets/audio.mp3`)
-- **Single-file configuration** (`config.js`) + PWA Service Worker (`sw.js`)
+- **Live Preview:** [rayxvyy.github.io/portfolio](https://rayxvyy.github.io/portfolio/)
+- **Custom Domain:** `rayxvyy.is-a.dev`
 
 ---
 
-## Free Hosting Setup (Cloudflare Pages + Cloudflare Worker + `is-a.dev`)
+## Features
 
-### 1. Deploy the Frontend on Cloudflare Pages (Free)
-1. Go to **[Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages → Create → Pages → Connect to Git**.
-2. Select your `rayxvyy/portfolio` repository.
-3. Build settings:
-   - **Framework preset**: `None`
-   - **Build command**: *(leave empty)*
-   - **Build output directory**: `/`
-4. Click **Save and Deploy**. Cloudflare gives you a live URL like `https://rayxvyy-portfolio.pages.dev`.
+- **Zero dependencies** — pure HTML, CSS, and JS with a single configuration file ([`config.js`](config.js))
+- **Live GitHub Activity** — pulls repositories, starred repos, and recent commits via the GitHub Public API (with optional edge caching via the included Cloudflare Worker)
+- **Live Discord & Spotify Status** — optional presence integration via Lanyard or the Worker API
+- **Built-in Audio Player & Visualizer** — Web Audio API equalizer with an ambient synth fallback (or drop your own `assets/audio.mp3`)
+- **Offline Support & Privacy Mode** — PWA service worker ([`sw.js`](sw.js)) and a local Privacy Mode toggle (double-click the footer copyright text)
 
-### 2. Deploy the Live API on Cloudflare Workers (Free — 100k req/day)
+---
+
+## Project Structure
+
+```text
+.
+├── index.html                 # Main page markup
+├── 404.html                   # Custom 404 page
+├── styles.css                 # Layout, theme tokens, and animations
+├── config.js                  # Personal profile, links, skills, experience, and FAQ
+├── app.js                     # Rendering, GitHub/Discord/Spotify feeds, audio visualizer
+├── manifest.json              # Web app manifest
+├── sw.js                      # Service worker for offline caching
+├── assets/
+│   ├── avatar.png
+│   └── Abdul_Rafay_Resume.pdf
+├── worker/                    # Optional Cloudflare Worker API proxy
+│   ├── index.js
+│   └── wrangler.toml
+└── is-a-dev/
+    └── rayxvyy.json           # DNS record config for rayxvyy.is-a.dev
+```
+
+---
+
+## Local Development
+
+Since there is no build step, open `index.html` directly or serve the folder with any static server:
+
 ```bash
-cd worker
-npx wrangler login
-npx wrangler deploy
-```
-Optional secrets for higher rate limits & Spotify Now Playing:
-```bash
-npx wrangler secret put GITHUB_TOKEN
-npx wrangler secret put SPOTIFY_CLIENT_ID
-npx wrangler secret put SPOTIFY_CLIENT_SECRET
-npx wrangler secret put SPOTIFY_REFRESH_TOKEN
-```
-Then paste your deployed Worker URL into `config.js`:
-```js
-workerUrl: "https://rayxvyy-portfolio-api.<your-subdomain>.workers.dev",
+python3 -m http.server 8080
 ```
 
-### 3. Claim `rayxvyy.is-a.dev` (Free)
-1. Fork **[is-a-dev/register](https://github.com/is-a-dev/register)**.
-2. Copy `is-a-dev/rayxvyy.json` from this repo into `domains/rayxvyy.json` in your fork (make sure `"CNAME"` matches your exact `*.pages.dev` URL from Step 1).
-3. Open a Pull Request to `is-a-dev/register`.
-4. In **Cloudflare Pages → Custom domains**, add `rayxvyy.is-a.dev` so Cloudflare issues free HTTPS SSL automatically.
+---
+
+## Deployment
+
+- **Frontend:** Deployed automatically with **GitHub Pages** from the `main` branch (`/`).
+- **Optional Worker API:** Deploy [`worker/`](worker/) with `npx wrangler deploy` and set `workerUrl` in [`config.js`](config.js) if you want higher GitHub API rate limits or Spotify Now Playing.
 
 ---
 
 ## License
 
-MIT License © 2026 Rafay (`@rayxvyy`)
+This project is licensed under the [MIT License](LICENSE) — © 2026 Abdul Rafay (`@rayxvyy`).

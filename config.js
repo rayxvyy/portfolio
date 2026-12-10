@@ -86,7 +86,7 @@ window.PORTFOLIO_CONFIG = {
       repo: "portfolio",
       name: "rayxvyy.is-a.dev",
       status: "current",
-      description: "Dark glassmorphic bento portfolio built with vanilla HTML, CSS, and JavaScript — hosted on Cloudflare Pages with a Cloudflare Worker API.",
+      description: "Dark glassmorphic bento portfolio built with vanilla HTML, CSS, and JavaScript — hosted on GitHub Pages with an optional Cloudflare Worker API.",
       language: "JavaScript",
       url: "https://github.com/rayxvyy/portfolio",
     },
@@ -170,7 +170,7 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       q: "How is this portfolio built and hosted?",
-      a: "100% vanilla HTML, CSS, and JavaScript with zero frontend frameworks, hosted free on Cloudflare Pages with a Cloudflare Worker backend and an is-a.dev domain.",
+      a: "100% vanilla HTML, CSS, and JavaScript with zero frontend frameworks, hosted on GitHub Pages with an is-a.dev domain.",
     },
     {
       q: "Can I see your resume or get in touch directly?",
@@ -178,7 +178,7 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       q: "What is Privacy Mode?",
-      a: "Just like piotrunius.dev, double-clicking the footer copyright text toggles local Privacy Mode, hiding live external status details on demand.",
+      a: "Double-clicking the footer copyright text toggles local Privacy Mode, hiding live external status details on demand.",
     },
   ],
 };
