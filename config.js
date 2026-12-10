@@ -17,9 +17,10 @@ window.PORTFOLIO_CONFIG = {
     discordUsername: "bratva8",
     // Live Discord, Spotify Now Playing, and PlayStation Rich Presence via Lanyard
     discordUserId: "696012699594784788",
-    steamUsername: "rayxvyy",
+    steamUsername: "Breaking Bhund",
     steamId: "",
-    psnUsername: "rayxvyy",
+    psnUsername: "H__BRATVA",
+    spotifyUsername: "rayxvy",
   },
 
   // Optional: Cloudflare Worker URL for live Steam, PlayStation, Spotify, Discord & cached GitHub API.

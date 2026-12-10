@@ -201,6 +201,10 @@
       const el = document.getElementById("psn-name");
       if (el) el.textContent = CFG.profile.psnUsername;
     }
+    if (CFG.profile.spotifyUsername) {
+      const el = document.getElementById("spotify-tile-name");
+      if (el) el.textContent = CFG.profile.spotifyUsername;
+    }
 
     // Experience list
     const expList = document.getElementById("experience-list");
