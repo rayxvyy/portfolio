@@ -148,6 +148,60 @@
     // Projects (initial render; enriched with live GitHub stars/languages once fetched)
     renderProjects(CFG.featuredProjects);
 
+    // PC Hardware Specs
+    const pcList = document.getElementById("pc-build-list");
+    if (pcList && Array.isArray(CFG.pcBuild)) {
+      pcList.innerHTML = CFG.pcBuild
+        .map(
+          (item) => `
+          <a class="sub-card setup-item pc-spec-row" href="https://www.google.com/search?q=${encodeURIComponent(item.name)}" target="_blank" rel="noopener noreferrer">
+            <div class="setup-item-head">
+              <strong>${escapeHtml(item.name)}</strong>
+              <span>${escapeHtml(item.part)}</span>
+            </div>
+            <p class="setup-desc">${escapeHtml(item.detail)}</p>
+            <div class="spec-pills">
+              ${item.tags.map((t) => `<span class="spec-pill">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </a>`
+        )
+        .join("");
+    }
+
+    // Tri-Boot Operating Systems
+    const triList = document.getElementById("tri-boot-list");
+    if (triList && Array.isArray(CFG.triBoot)) {
+      triList.innerHTML = CFG.triBoot
+        .map(
+          (item) => `
+          <article class="sub-card setup-item">
+            <div class="setup-item-head">
+              <strong>${escapeHtml(item.os)}</strong>
+              <span>${escapeHtml(item.role)}</span>
+            </div>
+            <p class="setup-desc">${escapeHtml(item.detail)}</p>
+            <div class="spec-pills">
+              ${item.tags.map((t) => `<span class="spec-pill">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    // Initial platform usernames
+    if (CFG.profile.discordUsername) {
+      const el = document.getElementById("discord-name");
+      if (el) el.textContent = `@${CFG.profile.discordUsername}`;
+    }
+    if (CFG.profile.steamUsername) {
+      const el = document.getElementById("steam-name");
+      if (el) el.textContent = CFG.profile.steamUsername;
+    }
+    if (CFG.profile.psnUsername) {
+      const el = document.getElementById("psn-name");
+      if (el) el.textContent = CFG.profile.psnUsername;
+    }
+
     // Experience list
     const expList = document.getElementById("experience-list");
     expList.innerHTML = CFG.experience
