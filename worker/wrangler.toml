@@ -1,0 +1,15 @@
+name = "rayxvyy-portfolio-api"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_USERNAME = "rayxvyy"
+ALLOWED_ORIGIN = "*"
+# Optional: Add your Discord numeric user ID (after joining discord.gg/lanyard)
+DISCORD_USER_ID = ""
+
+# Optional secrets (set via `npx wrangler secret put <NAME>`):
+# - GITHUB_TOKEN (raises GitHub API rate limit from 60/hr to 5,000/hr)
+# - SPOTIFY_CLIENT_ID
+# - SPOTIFY_CLIENT_SECRET
+# - SPOTIFY_REFRESH_TOKEN

@@ -1,0 +1,21 @@
+{
+  "name": "Rafay — Portfolio",
+  "short_name": "Rafay",
+  "description": "Remote IT & Customer Support Specialist — dark glassmorphic bento portfolio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0c0e",
+  "theme_color": "#ff6534",
+  "icons": [
+    {
+      "src": "./assets/avatar.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/avatar.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
