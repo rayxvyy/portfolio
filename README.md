@@ -1,62 +1,34 @@
-# Abdul Rafay (`@rayxvyy`) — Portfolio
+# rayxvyy — Portfolio
 
-My personal portfolio site built from scratch with **vanilla HTML, CSS, and JavaScript** — no frameworks, no build step. Designed around a dark bento layout using my **Ink (`#0b0c0e`) + Safety Orange (`#ff6534`) + Warm Paper (`#f4f5f1`)** palette.
+My personal portfolio website built with plain HTML, CSS, and JavaScript. No frameworks, no bundler, just a dark neon violet/cyan glass layout that loads fast and pulls live data from my accounts.
 
-- **Live Preview:** [rayxvyy.github.io/portfolio](https://rayxvyy.github.io/portfolio/)
-- **Custom Domain:** `rayxvyy.is-a.dev`
+- **Live:** https://rayxvyy.github.io/portfolio/
+- **Domain:** `rayxvyy.is-a.dev`
 
----
+## What's in here
 
-## Features
+- **Live status cards:** Discord, Spotify Now Playing, PlayStation, and Steam presence (using Lanyard + an optional Cloudflare Worker in [`worker/`](worker/)).
+- **Live GitHub feed:** Automatically pulls my public repos, starred repos, recent commits, and stats.
+- **Built-in audio player:** Web Audio API equalizer with a lo-fi ambient synth fallback (or drop an MP3 at `assets/audio.mp3`).
+- **Tech stack, projects & setup:** My languages/tools/platforms, featured repos, PC build specs, and tri-boot OS setup (Windows 11, Kali Linux, macOS Tahoe Hackintosh).
+- **Single config file:** All personal details, links, specs, and FAQ items live in [`config.js`](config.js).
+- **Offline cache & privacy mode:** Includes a network-first service worker ([`sw.js`](sw.js)) and a local privacy toggle (double-click the footer copyright text).
 
-- **Zero dependencies** — pure HTML, CSS, and JS with a single configuration file ([`config.js`](config.js))
-- **Live GitHub Activity** — pulls repositories, starred repos, and recent commits via the GitHub Public API (with optional edge caching via the included Cloudflare Worker)
-- **Live Discord & Spotify Status** — optional presence integration via Lanyard or the Worker API
-- **Built-in Audio Player & Visualizer** — Web Audio API equalizer with an ambient synth fallback (or drop your own `assets/audio.mp3`)
-- **Offline Support & Privacy Mode** — PWA service worker ([`sw.js`](sw.js)) and a local Privacy Mode toggle (double-click the footer copyright text)
+## Running locally
 
----
-
-## Project Structure
-
-```text
-.
-├── index.html                 # Main page markup
-├── 404.html                   # Custom 404 page
-├── styles.css                 # Layout, theme tokens, and animations
-├── config.js                  # Personal profile, links, skills, experience, and FAQ
-├── app.js                     # Rendering, GitHub/Discord/Spotify feeds, audio visualizer
-├── manifest.json              # Web app manifest
-├── sw.js                      # Service worker for offline caching
-├── assets/
-│   ├── avatar.png
-│   └── Abdul_Rafay_Resume.pdf
-├── worker/                    # Optional Cloudflare Worker API proxy
-│   ├── index.js
-│   └── wrangler.toml
-└── is-a-dev/
-    └── rayxvyy.json           # DNS record config for rayxvyy.is-a.dev
-```
-
----
-
-## Local Development
-
-Since there is no build step, open `index.html` directly or serve the folder with any static server:
+No install or build step needed. Just start any static server in this folder:
 
 ```bash
 python3 -m http.server 8080
 ```
 
----
+Then open `http://localhost:8080`.
 
-## Deployment
+## Hosting
 
-- **Frontend:** Deployed automatically with **GitHub Pages** from the `main` branch (`/`).
-- **Optional Worker API:** Deploy [`worker/`](worker/) with `npx wrangler deploy` and set `workerUrl` in [`config.js`](config.js) if you want higher GitHub API rate limits or Spotify Now Playing.
-
----
+- Hosted on **GitHub Pages** directly from the `main` branch (`/`).
+- If you want to use the optional API proxy in [`worker/`](worker/) (for Steam API or higher GitHub rate limits), deploy it with `npx wrangler deploy` and paste the URL into `workerUrl` inside [`config.js`](config.js).
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE) — © 2026 Abdul Rafay (`@rayxvyy`).
+[MIT](LICENSE) © 2026 Abdul Rafay (`@rayxvyy`)
