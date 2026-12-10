@@ -31,4 +31,4 @@ Then open `http://localhost:8080`.
 
 ## License
 
-[MIT](LICENSE) © 2026 Abdul Rafay (`@rayxvyy`)
+[MIT](LICENSE) © 2026 Rafay (`@rayxvyy`)
