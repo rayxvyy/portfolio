@@ -164,6 +164,50 @@ async function handleSpotify(env) {
   );
 }
 
+async function handleSteam(env) {
+  if (!env.STEAM_API_KEY || !env.STEAM_ID64) {
+    return jsonResponse({ configured: false, status: "offline" }, env, 200, 30);
+  }
+  const url = `https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v0002/?key=${encodeURIComponent(env.STEAM_API_KEY)}&steamids=${encodeURIComponent(env.STEAM_ID64)}`;
+  const res = await fetch(url);
+  const data = await res.json();
+  const p = data?.response?.players?.[0];
+  if (!p) return jsonResponse({ configured: true, status: "offline" }, env, 200, 30);
+
+  const states = ["offline", "online", "busy", "away", "snooze", "looking to trade", "looking to play"];
+  return jsonResponse(
+    {
+      configured: true,
+      name: p.personaname,
+      avatar: p.avatarfull,
+      status: states[p.personastate] || "offline",
+      game: p.gameextrainfo || "",
+      profileUrl: p.profileurl || "",
+    },
+    env,
+    200,
+    20
+  );
+}
+
+async function handlePSN(env) {
+  if (!env.PSN_USERNAME) {
+    return jsonResponse({ configured: false, online: false }, env, 200, 30);
+  }
+  return jsonResponse(
+    {
+      configured: true,
+      username: env.PSN_USERNAME,
+      online: false,
+      game: "",
+      note: "Link PlayStation to Discord + Lanyard for real-time game Rich Presence.",
+    },
+    env,
+    200,
+    30
+  );
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -176,7 +220,9 @@ export default {
       if (pathname === "/github") return await handleGitHub(env);
       if (pathname === "/discord") return await handleDiscord(env);
       if (pathname === "/spotify") return await handleSpotify(env);
-      return jsonResponse({ error: "Not found", routes: ["/health", "/github", "/discord", "/spotify"] }, env, 404, 10);
+      if (pathname === "/steam") return await handleSteam(env);
+      if (pathname === "/psn") return await handlePSN(env);
+      return jsonResponse({ error: "Not found", routes: ["/health", "/github", "/discord", "/spotify", "/steam", "/psn"] }, env, 404, 10);
     } catch (err) {
       return jsonResponse({ error: err.message || "Internal error" }, env, 500, 5);
     }

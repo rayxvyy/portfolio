@@ -7,9 +7,12 @@ GITHUB_USERNAME = "rayxvyy"
 ALLOWED_ORIGIN = "*"
 # Optional: Add your Discord numeric user ID (after joining discord.gg/lanyard)
 DISCORD_USER_ID = ""
+STEAM_ID64 = ""
+PSN_USERNAME = ""
 
 # Optional secrets (set via `npx wrangler secret put <NAME>`):
 # - GITHUB_TOKEN (raises GitHub API rate limit from 60/hr to 5,000/hr)
+# - STEAM_API_KEY (from https://steamcommunity.com/dev/apikey)
 # - SPOTIFY_CLIENT_ID
 # - SPOTIFY_CLIENT_SECRET
 # - SPOTIFY_REFRESH_TOKEN

@@ -357,9 +357,9 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.shadowColor = "rgba(0, 255, 136, 0.65)";
-        ctx.shadowBlur = 8;
-        ctx.fillStyle = `rgba(0, 255, 136, ${Math.min(0.6, p.alpha * 1.4)})`;
+        ctx.shadowColor = "rgba(176, 102, 255, 0.7)";
+        ctx.shadowBlur = 9;
+        ctx.fillStyle = `rgba(176, 102, 255, ${Math.min(0.65, p.alpha * 1.45)})`;
         ctx.fill();
       }
       ctx.shadowBlur = 0;
@@ -416,7 +416,7 @@
       for (let i = 0; i < bars; i++) {
         const bh = 8 + Math.sin(i * 0.55) * 4 + 4;
         const x = gap + i * (barW + gap);
-        ctx.fillStyle = "rgba(0, 255, 136, 0.28)";
+        ctx.fillStyle = "rgba(176, 102, 255, 0.3)";
         ctx.beginPath();
         ctx.roundRect(x, h - bh - 12, barW, bh, 4);
         ctx.fill();
@@ -464,12 +464,12 @@
       const barW = (w - gap * (bars + 1)) / bars;
 
       const grad = ctx.createLinearGradient(0, h, 0, 14);
-      grad.addColorStop(0, "#00ff88");
-      grad.addColorStop(0.55, "#00d4b4");
-      grad.addColorStop(1, "#00b8ff");
+      grad.addColorStop(0, "#b066ff");
+      grad.addColorStop(0.55, "#e040fb");
+      grad.addColorStop(1, "#00e5ff");
 
-      ctx.shadowColor = "rgba(0, 255, 136, 0.55)";
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = "rgba(176, 102, 255, 0.6)";
+      ctx.shadowBlur = 11;
 
       for (let i = 0; i < bars; i++) {
         const val = dataArray[i * 2] || 0;
@@ -557,8 +557,10 @@
     const sourceEl = document.getElementById("activity-source");
 
     if (privacyMode) {
-      document.getElementById("github-last-active").textContent = "Privacy Mode enabled";
-      document.getElementById("github-pill").textContent = "Hidden";
+      const ghLast = document.getElementById("github-last-active");
+      const ghPill = document.getElementById("github-pill");
+      if (ghLast) ghLast.textContent = "Privacy Mode enabled";
+      if (ghPill) ghPill.textContent = "Hidden";
       document.getElementById("feed-starred").innerHTML = `<div class="feed-placeholder">Hidden in Privacy Mode.</div>`;
       document.getElementById("feed-commits").innerHTML = `<div class="feed-placeholder">Hidden in Privacy Mode.</div>`;
       return;
@@ -626,7 +628,8 @@
 
       // GitHub status tile
       const lastAct = data.summary.lastActive ? `Last push ${formatDate(data.summary.lastActive)}` : "Active on GitHub";
-      document.getElementById("github-last-active").textContent = lastAct;
+      const ghLastOk = document.getElementById("github-last-active");
+      if (ghLastOk) ghLastOk.textContent = lastAct;
 
       // Enrich featured projects with live stars & languages
       if (Array.isArray(data.repos)) {
@@ -690,7 +693,8 @@
       }
     } catch (err) {
       sourceEl.textContent = "GitHub API rate-limited or offline — showing cached profile stats.";
-      document.getElementById("github-last-active").textContent = "Offline / cached";
+      const ghLastErr = document.getElementById("github-last-active");
+      if (ghLastErr) ghLastErr.textContent = "Offline / cached";
       const ghDot = document.getElementById("github-dot");
       const ghPill = document.getElementById("github-pill");
       if (ghDot) ghDot.className = "status-dot idle";
@@ -706,10 +710,29 @@
 
   let spotifyTimer = null;
 
+  function setStatusTile(prefix, { state = "idle", pillText = "Standby", detail = "" }) {
+    const dot = document.getElementById(`${prefix}-dot`);
+    const pill = document.getElementById(`${prefix}-pill`);
+    const act = document.getElementById(`${prefix}-activity`);
+    if (dot) dot.className = `status-dot ${state}`;
+    if (pill) {
+      pill.className = `status-pill ${state === "online" ? "online" : state === "offline" ? "offline" : "idle"}`;
+      pill.textContent = pillText;
+    }
+    if (act && detail) act.textContent = detail;
+  }
+
   function renderSpotifyPlaying(track) {
     const wrap = document.getElementById("spotify-content");
     if (!wrap) return;
     clearInterval(spotifyTimer);
+
+    // Sync Spotify tile in Status card
+    setStatusTile("spotify-tile", {
+      state: "online",
+      pillText: "Playing",
+      detail: `${track.title} — ${track.artist}`,
+    });
 
     let progress = track.progressMs || 0;
     const duration = track.durationMs || 1;
@@ -762,9 +785,42 @@
       } catch {
         // Keep clean idle UI
       }
+
+      // 2. Optional Worker Steam endpoint
+      try {
+        const st = await fetchJson(`${worker}/steam`);
+        if (st && st.configured !== false) {
+          if (st.game) {
+            setStatusTile("steam", { state: "online", pillText: "In-Game", detail: `Playing ${st.game}` });
+          } else {
+            const online = st.status === "online" || st.status === "away" || st.status === "busy";
+            setStatusTile("steam", {
+              state: online ? "online" : "offline",
+              pillText: (st.status || "offline").toUpperCase(),
+              detail: online ? "Online on Steam" : "Offline",
+            });
+          }
+        }
+      } catch {
+        // Keep standby state
+      }
+
+      // 3. Optional Worker PlayStation (PSN) endpoint
+      try {
+        const ps = await fetchJson(`${worker}/psn`);
+        if (ps && ps.configured !== false) {
+          setStatusTile("psn", {
+            state: ps.online ? "online" : "offline",
+            pillText: ps.game ? "In-Game" : ps.online ? "Online" : "Offline",
+            detail: ps.game ? `Playing ${ps.game}` : ps.online ? "Online on PlayStation" : "Offline",
+          });
+        }
+      } catch {
+        // Keep standby state
+      }
     }
 
-    // 2. Discord + Spotify via Worker or direct Lanyard
+    // 4. Discord + Spotify (+ PlayStation/Steam Rich Presence) via Worker or direct Lanyard
     const discordEndpoint = worker
       ? `${worker}/discord`
       : discordId
@@ -779,16 +835,26 @@
       if (!d) return;
 
       const status = d.discord_status || d.status || "offline";
-      const dot = document.getElementById("discord-dot");
-      const pill = document.getElementById("discord-pill");
-      const act = document.getElementById("discord-activity");
+      const activities = Array.isArray(d.activities) ? d.activities : [];
+      const customAct = activities.find((a) => a.type !== 2);
 
-      dot.className = `status-dot ${status}`;
-      pill.className = `status-pill ${status === "online" ? "online" : status === "offline" ? "offline" : "idle"}`;
-      pill.textContent = status.toUpperCase();
+      setStatusTile("discord", {
+        state: status,
+        pillText: status.toUpperCase(),
+        detail: customAct?.name ? `${customAct.name}` : `Discord ${status}`,
+      });
 
-      const customAct = Array.isArray(d.activities) ? d.activities.find((a) => a.type !== 2) : null;
-      act.textContent = customAct?.name ? `${customAct.name}` : `Discord ${status}`;
+      // Auto-sync PlayStation tile if PlayStation is linked to Discord Rich Presence
+      const psnAct = activities.find(
+        (a) => /playstation|ps4|ps5/i.test(a.platform || "") || /playstation/i.test(a.name || "")
+      );
+      if (psnAct) {
+        setStatusTile("psn", {
+          state: "online",
+          pillText: "In-Game",
+          detail: psnAct.details || psnAct.name || "Playing on PlayStation",
+        });
+      }
 
       if (d.listening_to_spotify && d.spotify) {
         const s = d.spotify;

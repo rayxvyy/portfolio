@@ -4,8 +4,8 @@
   "description": "Full-Stack Developer, Website Builder & IT Specialist — neon glassmorphic portfolio.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#050b10",
-  "theme_color": "#00ff88",
+  "background_color": "#07060f",
+  "theme_color": "#b066ff",
   "icons": [
     {
       "src": "./assets/avatar.png",

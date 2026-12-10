@@ -1,5 +1,5 @@
 /**
- * Portfolio Configuration — Personal details, tech stack, projects, and live API endpoints.
+ * Portfolio Configuration — Personal details, live presence, tech stack, PC build, and projects.
  */
 window.PORTFOLIO_CONFIG = {
   profile: {
@@ -15,13 +15,15 @@ window.PORTFOLIO_CONFIG = {
     phone: "+1 (571) 249-3010",
     phoneHref: "tel:+15712493010",
     discordUsername: "rayxvyy",
-    // Optional: add your numeric Discord User ID after joining discord.gg/lanyard
-    // to enable live Discord + Spotify Now Playing with zero backend secrets.
+    // Add your numeric Discord User ID (after joining discord.gg/lanyard)
+    // to enable live Discord, Spotify, and PlayStation Rich Presence automatically.
     discordUserId: "",
+    steamUsername: "rayxvyy",
+    steamId: "",
+    psnUsername: "rayxvyy",
   },
 
-  // Optional: Cloudflare Worker URL for edge-cached GitHub / Spotify / Discord feeds.
-  // While empty, the portfolio automatically uses GitHub's public API and Lanyard.
+  // Optional: Cloudflare Worker URL for live Steam, PlayStation, Spotify, Discord & cached GitHub API.
   workerUrl: "",
 
   githubUsername: "rayxvyy",
@@ -29,7 +31,6 @@ window.PORTFOLIO_CONFIG = {
   localPlayer: {
     title: "Night Shift (Ambient)",
     artist: "Web Audio Synth · Lo-Fi",
-    // Drop an MP3 at ./assets/audio.mp3 to play a custom track instead of the built-in ambient synth.
     audioFile: "./assets/audio.mp3",
   },
 
@@ -37,7 +38,7 @@ window.PORTFOLIO_CONFIG = {
     paragraphs: [
       "I'm <strong>Abdul Rafay</strong> (<strong>@rayxvyy</strong>), a <strong>Full-Stack Developer</strong>, <strong>Website Builder</strong>, and <strong>IT Specialist</strong> based in Karachi, Pakistan. I design and ship fast, responsive websites, full-stack web apps, and practical developer tools.",
       "On the web side, I build everything from custom-coded <strong>HTML, CSS, JavaScript, TypeScript, and Python</strong> applications to conversion-ready <strong>Elementor</strong> sites and clean <strong>Figma</strong> interfaces — focusing on speed, sharp UI, and maintainability.",
-      "Beyond the browser, I build native apps like <strong>WrtPulse</strong> (SwiftUI control center for OpenWrt routers), automate workflows on <strong>Linux &amp; Bash</strong>, and manage <strong>MikroTik</strong>, <strong>Azure</strong>, CRM, and cross-platform IT infrastructure."
+      "Beyond the browser, I build native apps like <strong>WrtPulse</strong> (SwiftUI control center for OpenWrt routers), daily-drive a <strong>Tri-Boot workstation</strong> (Windows 11, Kali Linux &amp; macOS Tahoe Hackintosh), and manage <strong>MikroTik</strong>, <strong>Azure</strong>, and CRM infrastructure."
     ],
     focus: [
       { name: "Full-Stack Development", level: "Python · TypeScript · JS · APIs", percent: 94 },
@@ -49,11 +50,11 @@ window.PORTFOLIO_CONFIG = {
 
   socials: [
     { name: "GitHub", url: "https://github.com/rayxvyy", icon: "github", color: "#ffffff" },
-    { name: "Email", url: "mailto:abdulrafay437@gmail.com", icon: "mail", color: "#00ff88" },
-    { name: "Resume PDF", url: "./assets/Abdul_Rafay_Resume.pdf", icon: "file", download: true, color: "#00b8ff" },
-    { name: "WrtPulse", url: "https://github.com/rayxvyy/WrtPulse", icon: "router", color: "#00d4b4" },
-    { name: "Archive v1", url: "https://rayxvyy.github.io", icon: "globe", color: "#a78bfa" },
-    { name: "Call / SMS", url: "tel:+15712493010", icon: "phone", color: "#34d399" },
+    { name: "Email", url: "mailto:abdulrafay437@gmail.com", icon: "mail", color: "#b066ff" },
+    { name: "Resume PDF", url: "./assets/Abdul_Rafay_Resume.pdf", icon: "file", download: true, color: "#00e5ff" },
+    { name: "WrtPulse", url: "https://github.com/rayxvyy/WrtPulse", icon: "router", color: "#e040fb" },
+    { name: "Archive v1", url: "https://rayxvyy.github.io", icon: "globe", color: "#38bdf8" },
+    { name: "Call / SMS", url: "tel:+15712493010", icon: "phone", color: "#c084fc" },
   ],
 
   techStack: [
@@ -92,6 +93,60 @@ window.PORTFOLIO_CONFIG = {
         { name: "Azure", icon: "azure" },
         { name: "Linux", icon: "linux" },
       ],
+    },
+  ],
+
+  pcBuild: [
+    {
+      part: "CPU",
+      name: "AMD Ryzen 5 5600X",
+      detail: "6-Core / 12-Thread desktop processor powering builds, VMs, and gaming.",
+      tags: ["6C / 12T", "4.6 GHZ", "AM4"],
+    },
+    {
+      part: "GPU",
+      name: "AMD Radeon RX 9800",
+      detail: "High-performance Radeon graphics card for gaming, UI design, and multi-OS acceleration.",
+      tags: ["RADEON", "GAMING", "MULTI-OS"],
+    },
+    {
+      part: "Motherboard",
+      name: "ASUS ROG Strix B550-F Gaming WiFi II",
+      detail: "Feature-packed AM4 board with WiFi 6E, 2.5G LAN, and PCIe 4.0 support.",
+      tags: ["B550", "WIFI 6E", "2.5G LAN"],
+    },
+    {
+      part: "Primary Storage",
+      name: "WD_BLACK SN850 1TB",
+      detail: "PCIe Gen4 NVMe SSD for fast OS boots, dev environments, and active projects.",
+      tags: ["1TB", "NVME GEN4", "OS DRIVE"],
+    },
+    {
+      part: "Secondary Storage",
+      name: "Seagate 2TB HDD",
+      detail: "High-capacity mass storage for game libraries, backups, ISOs, and media archives.",
+      tags: ["2TB", "HDD", "ARCHIVE"],
+    },
+  ],
+
+  triBoot: [
+    {
+      os: "Windows 11",
+      role: "Primary · Gaming & Daily",
+      detail: "Main daily driver for Steam gaming, Adobe/Figma workflows, and Microsoft 365.",
+      tags: ["WIN 11", "GAMING", "DAILY"],
+    },
+    {
+      os: "Kali Linux",
+      role: "Security, Networking & Dev",
+      detail: "Linux environment for Bash scripting, MikroTik/OpenWrt networking, and security tooling.",
+      tags: ["KALI", "LINUX", "BASH"],
+    },
+    {
+      os: "macOS Tahoe (Hackintosh)",
+      role: "Apple Dev & SwiftUI",
+      detail: "Custom OpenCore Hackintosh build used for Xcode, SwiftUI (WrtPulse), and macOS testing.",
+      tags: ["MACOS TAHOE", "HACKINTOSH", "SWIFTUI"],
     },
   ],
 
@@ -187,12 +242,12 @@ window.PORTFOLIO_CONFIG = {
       a: "I build with Python, TypeScript, JavaScript, HTML, CSS, C++, Swift, and Kotlin, using Git, GitHub, Zed, Ruff, Figma, Jira, Zendesk, CRM, MikroTik, Bash, Elementor, Azure, and Linux.",
     },
     {
-      q: "Can you build a complete website from scratch or with Elementor?",
-      a: "Both. I build custom-coded responsive sites (HTML/CSS/JS/TypeScript) when maximum speed and control matter, and clean Elementor builds when clients want easy visual editing.",
+      q: "What OS and hardware do you run?",
+      a: "I daily-drive a Tri-Boot workstation running Windows 11, Kali Linux, and macOS Tahoe (Hackintosh) on an AMD Ryzen 5 5600X, Radeon RX 9800, ASUS ROG Strix B550-F Gaming WiFi II, WD_BLACK SN850 1TB NVMe, and 2TB Seagate HDD.",
     },
     {
-      q: "How is this portfolio built?",
-      a: "100% vanilla HTML, CSS, and JavaScript with zero frontend frameworks, live GitHub API feeds, and a custom Web Audio API visualizer.",
+      q: "Can you build a complete website from scratch or with Elementor?",
+      a: "Both. I build custom-coded responsive sites (HTML/CSS/JS/TypeScript) when maximum speed and control matter, and clean Elementor builds when clients want easy visual editing.",
     },
     {
       q: "Can I see your resume or get in touch directly?",
