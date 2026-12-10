@@ -1,10 +1,10 @@
-const CACHE_NAME = "rayxvyy-portfolio-v3";
+const CACHE_NAME = "rayxvyy-portfolio-v4";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./config.js",
-  "./app.js",
+  "./styles.css?v=4",
+  "./config.js?v=4",
+  "./app.js?v=4",
   "./manifest.json",
   "./404.html",
   "./assets/avatar.png"
@@ -29,22 +29,18 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  // Skip cross-origin API calls so live GitHub/Spotify/Discord feeds stay fresh
   if (url.origin !== self.location.origin) return;
 
+  // Network-first so fresh deployments show immediately, falling back to cache offline
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
-    })
+    fetch(request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
   );
 });

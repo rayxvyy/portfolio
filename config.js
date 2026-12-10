@@ -14,10 +14,9 @@ window.PORTFOLIO_CONFIG = {
     email: "abdulrafay437@gmail.com",
     phone: "+1 (571) 249-3010",
     phoneHref: "tel:+15712493010",
-    discordUsername: "rayxvyy",
-    // Add your numeric Discord User ID (after joining discord.gg/lanyard)
-    // to enable live Discord, Spotify, and PlayStation Rich Presence automatically.
-    discordUserId: "",
+    discordUsername: "bratva8",
+    // Live Discord, Spotify Now Playing, and PlayStation Rich Presence via Lanyard
+    discordUserId: "696012699594784788",
     steamUsername: "rayxvyy",
     steamId: "",
     psnUsername: "rayxvyy",
