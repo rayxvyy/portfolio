@@ -1,11 +1,11 @@
 {
   "name": "Rafay — Portfolio",
   "short_name": "Rafay",
-  "description": "Remote IT & Customer Support Specialist — dark glassmorphic bento portfolio.",
+  "description": "Full-Stack Developer, Website Builder & IT Specialist — neon glassmorphic portfolio.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b0c0e",
-  "theme_color": "#ff6534",
+  "background_color": "#050b10",
+  "theme_color": "#00ff88",
   "icons": [
     {
       "src": "./assets/avatar.png",
