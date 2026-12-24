@@ -24,7 +24,7 @@ window.PORTFOLIO_CONFIG = {
   },
 
   // Optional: Cloudflare Worker URL for live Steam, PlayStation, Spotify, Discord & cached GitHub API.
-  workerUrl: "",
+  workerUrl: "https://rayxvyy-portfolio-api.rayxvyy.workers.dev",
 
   githubUsername: "rayxvyy",
 
