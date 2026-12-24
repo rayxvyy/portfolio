@@ -830,6 +830,36 @@
     }, 1000);
   }
 
+  function renderSpotifyLastPlayed(track) {
+    const wrap = document.getElementById("spotify-content");
+    if (!wrap) return;
+    clearInterval(spotifyTimer);
+
+    setStatusTile("spotify-tile", {
+      state: "idle",
+      pillText: "Last Played",
+      detail: `${track.title} — ${track.artist}`,
+    });
+
+    const when = track.playedAt ? formatDate(track.playedAt) : "Recently";
+    wrap.innerHTML = `
+      <div class="spotify-active">
+        <div class="spotify-track-row">
+          <img class="spotify-art" src="${escapeHtml(track.albumArt)}" alt="Album art" />
+          <div class="spotify-track-info">
+            <span class="status-platform" style="margin-bottom:0.2rem">Last Played</span>
+            <a class="spotify-track-title" href="${escapeHtml(track.songUrl || "#")}" target="_blank" rel="noopener noreferrer">${escapeHtml(track.title)}</a>
+            <span class="spotify-track-artist">${escapeHtml(track.artist)}</span>
+            <span class="spotify-track-album">${escapeHtml(track.album || "")}</span>
+          </div>
+        </div>
+        <div class="spotify-times">
+          <span>Played ${escapeHtml(when)}</span>
+          <span>Spotify</span>
+        </div>
+      </div>`;
+  }
+
   async function loadPresenceData() {
     if (privacyMode) return;
     const worker = CFG.workerUrl ? CFG.workerUrl.replace(/\/+$/, "") : "";
@@ -840,6 +870,7 @@
       try {
         const sp = await fetchJson(`${worker}/spotify`);
         if (sp && sp.isPlaying) renderSpotifyPlaying(sp);
+        else if (sp && sp.isLastPlayed) renderSpotifyLastPlayed(sp);
       } catch {
         // Keep clean idle UI
       }
@@ -1028,4 +1059,7 @@
   registerSW();
   loadGitHubData();
   loadPresenceData();
+  setInterval(() => {
+    if (!document.hidden) loadPresenceData();
+  }, 30000);
 })();
